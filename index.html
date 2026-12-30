@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>EE Warrior — IB Biology Extended Essay Edition</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div id="game-shell">
+    <!-- ==================== 1. PROFILE SELECTION GATE ==================== -->
+    <section id="screen-profile" class="screen active">
+      <div class="profile-header">
+        <div class="game-logo">EE WARRIOR</div>
+        <div class="game-subtitle outline-text">IB BIOLOGY EXTENDED ESSAY EDITION</div>
+        <div class="profile-prompt outline-text">WHO IS FIGHTING THE EE TODAY?</div>
+      </div>
+
+      <div id="profile-cards" class="profile-cards"></div>
+
+      <div class="profile-footer">
+        Each profile has its own independent save.<br/>
+        Switch profiles anytime via the top-left <b>⚙️ Settings</b> button!
+      </div>
+    </section>
+
+    <!-- ==================== 2. MAIN HUB (5-TAB SHELL) ==================== -->
+    <section id="screen-hub" class="screen">
+      <header id="top-hud">
+        <div class="hud-left">
+          <button id="btn-settings" class="icon-btn" title="Settings & Switch Profile">⚙️</button>
+          <div id="hud-profile-chip" class="profile-chip" title="Click to Switch Profile">
+            <img id="hud-profile-img" src="assets/hero_avatar_bigback.png" alt="Profile" />
+            <span id="hud-profile-name">Big Back</span>
+          </div>
+        </div>
+        <div class="currency-group">
+          <div id="pill-tickets" class="curr-pill" title="Lab Pass Tickets (Dungeons)">
+            <span>🎫</span><span id="hud-tickets">1</span><span class="curr-plus">+</span>
+          </div>
+          <div id="pill-gems" class="curr-pill" title="Red Grade Gems (Card Gacha)">
+            <span>💎</span><span id="hud-gems">100</span><span class="curr-plus">+</span>
+          </div>
+          <div class="curr-pill" title="Study Coins (Upgrades & Evolve)">
+            <span>🪙</span><span id="hud-coins">100</span>
+          </div>
+        </div>
+      </header>
+
+      <main id="hub-body">
+        <!-- TAB 3: WORLD LOBBY -->
+        <div id="tab-world" class="hub-tab active">
+          <div style="display:flex;flex-direction:column;align-items:center;">
+            <div class="stage-scroll-row">
+              <button id="btn-season-prev" class="season-arrow">◀</button>
+              <div class="stage-scroll">
+                <div id="stage-scroll-title" class="stage-scroll-title">SEASON 1: BATTLE 1</div>
+                <div id="stage-scroll-sub" class="stage-scroll-sub">✏️ Draft 0: Brainstorm Age</div>
+              </div>
+              <button id="btn-season-next" class="season-arrow">▶</button>
+            </div>
+
+            <div id="lobby-quest-pill" class="quest-pill">
+              <span id="lobby-quest-text">Defeat EE Papers (0/12) → 300 💎</span>
+            </div>
+
+            <div class="era-crest">
+              <div id="era-crest-icon" class="era-crest-icon">✏️</div>
+              <div id="era-crest-tag" class="era-crest-tag">BRAINSTORM</div>
+            </div>
+          </div>
+
+          <div class="lobby-squad">
+            <img class="lobby-char" src="assets/hero_t1_pencil.png" alt="Pencil Warrior" />
+            <img class="lobby-char" src="assets/hero_avatar_bigback.png" alt="Scholar" />
+            <img class="lobby-char" src="assets/hero_t2_ranged.png" alt="Lab Warrior" />
+            <img class="lobby-char" src="assets/hero_t3_heavy.png" alt="Textbook Tank" />
+            <img class="lobby-char" src="assets/hero_avatar_minion.png" alt="Scholar" />
+          </div>
+
+          <div class="lobby-actions">
+            <button id="btn-dungeon" class="btn-dungeon">
+              <span style="font-size:22px;">🏰</span>
+              <span class="outline-text">Dungeon</span>
+            </button>
+            <button id="btn-play" class="btn-play outline-text">PLAY</button>
+          </div>
+        </div>
+
+        <!-- TAB 4: UPGRADE & EVOLVE -->
+        <div id="tab-upgrade" class="hub-tab">
+          <div class="panel-scroll">
+            <div class="panel-title outline-text">🛡️ ARMY & EVOLUTION</div>
+            <div class="subtab-bar">
+              <button id="subtab-upgrade" class="subtab-btn active">UPGRADE</button>
+              <button id="subtab-evolve" class="subtab-btn">EVOLVE ERA</button>
+            </div>
+            <div id="upgrade-list"></div>
+          </div>
+        </div>
+
+        <!-- TAB 1: CARDS GACHA ALTAR -->
+        <div id="tab-cards" class="hub-tab">
+          <div class="panel-scroll">
+            <div class="panel-title outline-text">🃏 BIOLOGY CARD ALTAR</div>
+            <div class="gacha-hero-box">
+              <div style="font-size:13px;font-weight:900;color:#FEF08A;">Summon Study Cards for Permanent Musou Power!</div>
+              <div id="gacha-mults" style="font-size:11px;color:#CBD5E1;margin-top:4px;"></div>
+              <div class="gacha-btns">
+                <button id="btn-pull-1" class="buy-btn gold">SUMMON 1× (💎 100)</button>
+                <button id="btn-pull-10" class="buy-btn purple">SUMMON 10× (💎 900)</button>
+              </div>
+            </div>
+            <div id="card-grid" class="card-grid"></div>
+          </div>
+        </div>
+
+        <!-- TAB 2: SKILLS -->
+        <div id="tab-skills" class="hub-tab">
+          <div class="panel-scroll">
+            <div class="panel-title outline-text">⚡ BIOLOGY EE SKILLS</div>
+            <div style="text-align:center;font-size:11px;color:#CBD5E1;margin-bottom:10px;">
+              Equip up to 3 Skills for your battle bar! (Keys: Q / W / E)
+            </div>
+            <div id="skills-list"></div>
+          </div>
+        </div>
+
+        <!-- TAB 5: BIO-TREE RUNES -->
+        <div id="tab-biotree" class="hub-tab">
+          <div class="panel-scroll">
+            <div class="panel-title outline-text">🧬 BIO-TREE RUNES</div>
+            <div id="biotree-potions" style="text-align:center;font-size:13px;font-weight:900;color:#38BDF8;margin-bottom:10px;"></div>
+            <div id="biotree-list"></div>
+          </div>
+        </div>
+      </main>
+
+      <!-- BOTTOM 5-TAB NAV BAR -->
+      <nav id="bottom-nav">
+        <button id="nav-cards" class="nav-tab" data-icon="🃏" data-label="CARDS">
+          <span class="nav-ico">🔒</span><span class="nav-lbl">LOCKED</span><span id="dot-cards" class="nav-dot"></span>
+        </button>
+        <button id="nav-skills" class="nav-tab" data-icon="⚡" data-label="SKILLS">
+          <span class="nav-ico">🔒</span><span class="nav-lbl">LOCKED</span>
+        </button>
+        <button id="nav-world" class="nav-tab active" data-icon="🧭" data-label="WORLD">
+          <span class="nav-ico">🧭</span><span class="nav-lbl">WORLD</span>
+        </button>
+        <button id="nav-upgrade" class="nav-tab" data-icon="🛡️" data-label="UPGRADE">
+          <span class="nav-ico">🛡️</span><span class="nav-lbl">UPGRADE</span><span id="dot-upgrade" class="nav-dot"></span>
+        </button>
+        <button id="nav-biotree" class="nav-tab" data-icon="🧬" data-label="BIO-TREE">
+          <span class="nav-ico">🔒</span><span class="nav-lbl">LOCKED</span><span id="dot-biotree" class="nav-dot"></span>
+        </button>
+      </nav>
+    </section>
+
+    <!-- ==================== 3. ACTIVE BATTLE SCREEN ==================== -->
+    <section id="screen-battle" class="screen">
+      <div class="battle-top-bar">
+        <div style="display:flex;align-items:center;gap:6px;">
+          <button id="btn-pause" class="icon-btn" style="width:32px;height:32px;font-size:14px;">⏸</button>
+          <div id="battle-title-pill" class="curr-pill">Battle 1</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <div class="curr-pill" style="background:rgba(245,158,11,0.9);color:#1A1E2E;">
+            <span id="battle-quest-val">EE 0/12</span>
+          </div>
+          <div class="curr-pill">🪙 <span id="battle-coins-val">0</span></div>
+        </div>
+      </div>
+
+      <div class="battle-canvas-wrap">
+        <canvas id="battle-canvas"></canvas>
+        <button id="btn-speed" class="speed-btn">1×</button>
+      </div>
+
+      <!-- 3-Slot Skill Bar -->
+      <div class="battle-skill-strip">
+        <div class="diamond-flank"></div>
+        <button id="skill-slot-0" class="skill-slot">❄️<div class="cd-mask"></div></button>
+        <button id="skill-slot-1" class="skill-slot">🔒<div class="cd-mask"></div></button>
+        <button id="skill-slot-2" class="skill-slot">🔒<div class="cd-mask"></div></button>
+        <div class="diamond-flank"></div>
+      </div>
+
+      <!-- 3-Slot Unit Summon Tray -->
+      <div class="battle-summon-tray">
+        <div id="summon-card-1" class="summon-card"></div>
+        <div id="summon-card-2" class="summon-card"></div>
+        <div id="summon-card-3" class="summon-card"></div>
+      </div>
+
+      <!-- Bottom Caffeine Bar + Boost -->
+      <div class="battle-caffeine-row">
+        <div class="caffeine-bar-track">
+          <div id="caffeine-fill" class="caffeine-bar-fill"></div>
+          <div class="caffeine-bar-label outline-text">
+            <span>☕</span><span id="caffeine-val">0</span>
+          </div>
+        </div>
+        <button id="btn-caffeine-boost" class="boost-btn">
+          <span>FREE</span><span>☕ BOOST</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== MODALS ==================== -->
+    <div id="modal-dungeon" class="modal-backdrop">
+      <div class="modal-box">
+        <div class="modal-title outline-text">🏰 BIOLOGY EE DUNGEONS</div>
+        <div id="dungeon-list"></div>
+        <div class="modal-actions">
+          <button id="btn-dungeon-close" class="buy-btn" style="background:#64748B;">CLOSE</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="modal-gacha" class="modal-backdrop">
+      <div class="modal-box">
+        <div class="modal-title outline-text" style="color:#FDE047;">✨ CARDS SUMMONED!</div>
+        <div id="gacha-modal-cards" class="card-grid"></div>
+        <div class="modal-actions">
+          <button id="btn-gacha-close" class="buy-btn gold" style="padding:10px 28px;">AWESOME!</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="modal-pause" class="modal-backdrop">
+      <div class="modal-box">
+        <div class="modal-title outline-text">⏸ PAUSED</div>
+        <div style="font-size:12px;color:#CBD5E1;margin-bottom:12px;">Keys: 1/2/3 Summon • Q/W/E Skills • Space 2× Speed</div>
+        <div class="modal-actions" style="flex-direction:column;">
+          <button id="btn-resume" class="buy-btn" style="padding:11px;">▶ RESUME</button>
+          <button id="btn-restart-battle" class="buy-btn gold" style="padding:11px;">↻ RESTART BATTLE</button>
+          <button id="btn-retreat" class="buy-btn" style="background:#EF4444;padding:11px;">🏠 RETREAT TO LOBBY</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="modal-end" class="modal-backdrop">
+      <div class="modal-box">
+        <div id="end-title" class="modal-title outline-text">🎉 VICTORY!</div>
+        <div id="end-summary" style="font-size:14px;line-height:1.7;color:var(--parchment);margin:8px 0;"></div>
+        <div class="modal-actions" style="flex-wrap:wrap;">
+          <button id="btn-end-x2" class="buy-btn gold" style="padding:10px 16px;">COLLECT ×2</button>
+          <button id="btn-end-retry" class="buy-btn purple" style="padding:10px 16px;">↻ RETRY</button>
+          <button id="btn-end-next" class="buy-btn" style="padding:10px 22px;">NEXT ▶</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="modal-settings" class="modal-backdrop">
+      <div class="modal-box">
+        <div class="modal-title outline-text">⚙️ SETTINGS</div>
+        <div id="settings-profile-label" style="font-size:13px;font-weight:900;color:#FDE047;margin-bottom:10px;"></div>
+        <div class="slider-row">
+          <span>🎵 Music</span>
+          <input id="slider-music" type="range" min="0" max="100" value="45" />
+        </div>
+        <div class="slider-row">
+          <span>🔊 SFX</span>
+          <input id="slider-sfx" type="range" min="0" max="100" value="75" />
+        </div>
+        <div class="modal-actions" style="flex-direction:column;">
+          <button id="btn-mute-toggle" class="buy-btn" style="background:#475569;padding:10px;">🔊 MUTE AUDIO</button>
+          <button id="btn-switch-profile" class="buy-btn gold" style="padding:10px;">👤 SWITCH PROFILE (Big Back / Minion)</button>
+          <button id="btn-reset-profile" class="buy-btn" style="background:#EF4444;padding:10px;">🗑️ RESET CURRENT PROFILE</button>
+          <button id="btn-settings-close" class="buy-btn" style="padding:10px;">DONE</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast"></div>
+    <div id="screen-fader"></div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/battle.js"></script>
+  <script src="js/ui.js"></script>
+</body>
+</html>
